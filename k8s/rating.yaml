@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rating-service
+  namespace: cake-delight
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rating-service
+  template:
+    metadata:
+      labels:
+        app: rating-service
+    spec:
+      containers:
+        - name: rating-service
+          image: cake_delight-rating-service
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 9004
+          env:
+            - name: PORT
+              value: "9004"
+            - name: MONGO_URI
+              value: "mongodb://mongodb:27017/rating_db"
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: rating-service
+  namespace: cake-delight
+spec:
+  selector:
+    app: rating-service
+  ports:
+    - port: 9004
+      targetPort: 9004
+  type: ClusterIP
