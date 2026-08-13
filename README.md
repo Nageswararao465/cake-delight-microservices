@@ -70,7 +70,7 @@ locally.
 ### 1. Clone the repository
 
 ``` powershell
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/Nageswararao465/cake-delight-microservices
 cd Cake_Delight
 ```
 
